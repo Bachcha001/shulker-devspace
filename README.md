@@ -71,7 +71,7 @@ owns the named container.
 | `shulker_exec_stream` | `exec_stream` | Stream output over SSE |
 
 Shulker returns one combined `output` — stdout and stderr are not separated, and no
-an `exit_code` field is returned. It reflects only the final command in a `;`-separated script, so a mid-script failure still reports `0` — gate steps with `&&` or `set -e` when that matters.
+`exit_code` field is returned. Append `; echo EXIT:$?` when you need the code, and gate steps with `&&` or `set -e` so a mid-script failure is not lost.
 
 ### Configuration
 | Tool | Action |
