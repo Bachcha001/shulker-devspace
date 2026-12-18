@@ -70,8 +70,9 @@ owns the named container.
 | `shulker_exec_signal` | `exec_signal` | Signal it |
 | `shulker_exec_stream` | `exec_stream` | Stream output over SSE |
 
-Shulker returns one combined `output` — stdout and stderr are not separated, and no
-`exit_code` field is returned. Append `; echo EXIT:$?` when you need the code, and gate steps with `&&` or `set -e` so a mid-script failure is not lost.
+Shulker returns one combined `output` — stdout and stderr are not separated. The exit code is
+not a top-level field: read `data.raw.exit_code`, and `data.raw.timed_out` for whether the timeout
+fired. Gate steps with `&&` or `set -e` so a mid-script failure is not lost.
 
 ### Configuration
 | Tool | Action |

@@ -538,7 +538,7 @@ export const shulkerFilesDelete = mutation(
 export const shulkerExec = mutation(
   {
     description:
-      "Run a shell command inside a container and return its combined output. There is no exit-code field, so append `; echo EXIT:$?` when you need one.",
+      "Run a shell command inside a container and return its combined output. The exit code is not a top-level field: it is at data.raw.exit_code (and data.raw.timed_out says whether the timeout fired), so read that instead of appending `; echo EXIT:$?`.",
     input: object({
       ...container,
       command: string({ minLength: 1, description: "Shell command to run." }),
